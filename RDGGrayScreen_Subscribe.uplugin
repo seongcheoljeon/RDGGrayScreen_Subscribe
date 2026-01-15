@@ -1,0 +1,24 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "1.0",
+	"FriendlyName": "RDGGrayScreen_Subscribe",
+	"Description": ".",
+	"Category": "",
+	"CreatedBy": "Seongcheol Jeon",
+	"CreatedByURL": "https://github.com/seongcheoljeon",
+	"DocsURL": "",
+	"MarketplaceURL": "",
+	"SupportURL": "",
+	"CanContainContent": false,
+	"IsBetaVersion": false,
+    "IsExperimentalVersion": false,
+	"Installed": false,
+	"Modules": [
+	{
+		"Name": "RDGGrayScreen_Subscribe",
+		"Type": "Runtime",
+		"LoadingPhase": "PostConfigInit"
+	}]
+}
+
