@@ -3,7 +3,7 @@
 #include "CoreMinimal.h"
 #include "SceneViewExtension.h"
 
-class URDGGrayScreenSubsystem_Subscribe
+class URDGGrayScreenSubsystem_Subscribe;
 
 
 class FRDGGrayScreenExtension_Subscribe : public FWorldSceneViewExtension

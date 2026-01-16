@@ -4,12 +4,5 @@
 
 #include "CoreMinimal.h"
 
-/**
- * 
- */
-class RDGGRAYSCREEN_SUBSCRIBE_API RDGGrayScreenLog_Subscribe
-{
-public:
-	RDGGrayScreenLog_Subscribe();
-	~RDGGrayScreenLog_Subscribe();
-};
+
+DECLARE_LOG_CATEGORY_EXTERN(LogRDGGrayScreen, Log, All);
