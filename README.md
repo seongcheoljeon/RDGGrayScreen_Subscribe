@@ -5,7 +5,7 @@ UE5용 커스텀 포스트 프로세싱 플러그인으로, RDG (Render Dependen
 
 **버전**: 1.0  
 **작성자**: Seongcheol Jeon  
-**타겟 엔진**: Unreal Engine 5.6+
+**타겟 엔진**: Unreal Engine 5.7+
 
 ---
 
@@ -46,7 +46,7 @@ URDGGrayScreenSubsystem_Subscribe
 FRDGGrayScreenExtension_Subscribe : public FWorldSceneViewExtension
 ```
 - **핵심 메서드**: `SubscribeToPostProcessingPass(EPostProcessingPass::Tonemap, ...)`
-- **렌더링 시점**: Tonemap Pass 이후
+- **렌더링 시점**: Tonemap Pass 완료 **직후**
 - **조건부 실행**: `_gray_screen > 0.0` 일 때만 활성화
 
 ### 3. RDG Compute Shader
@@ -80,12 +80,21 @@ _PostTonemapCallback_RenderThread(FRDGBuilder&, ...)
 
 ### 렌더링 Pass 순서
 ```
-...
-→ Tonemap Pass
-→ [RDGGrayScreenAfterTonemap]  ← 이 플러그인의 실행 시점
-→ FXAA
-→ ...
+1. BasePass (Opaque Geometry)
+2. Lighting
+3. Translucency
+4. [PrePostProcessPass_RenderThread 실행]  ← PrePostProcessPass 플러그인의 실행 시점
+5. Depth of Field (DOF)
+6. Motion Blur
+7. Tonemap Pass
+8. [RDGGrayScreenAfterTonemap 실행]  ← 이 플러그인의 실행 시점 (Tonemap 완료 직후)
+9. FXAA
+10. Post Process Materials
 ```
+
+**핵심**:
+- Tonemap Pass가 완료된 **직후**에 실행
+- LDR(Low Dynamic Range) 상태의 이미지에 Grayscale 효과 적용
 
 ---
 
